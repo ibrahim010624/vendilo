@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help &amp; Support</title>
+    <link rel="icon" type="image/x-icon" href="images/vendlio-logo-transparent.png">
+    <style>
+        /* help.css - Vendlio "Help & Support" page */
+
+:root {
+    --sb-bg: #0b1f5c;
+    --sb-bg-2: #0a1a4d;
+    --sb-active: #2563eb;
+    --sb-text: #e6ecff;
+    --sb-muted: #9fb0e0;
+    --sb-badge: #2563eb;
+    --sb-gold: #fbbf24;
+    --sb-divider: rgba(255, 255, 255, .12);
+}
+
+
+*{
+    font-family: Arial, Helvetica, sans-serif;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar{
+position: fixed;
+inset: 0 auto 0 0;
+width: 265px;
+display: flex;
+flex-direction: column;
+padding: 20px 14px 16px;
+background:linear-gradient(180deg, var(--sb-bg) 0%, var(--sb-bg-2) 100%); 
+color: var(--sb-text);
+overflow-y: auto;
+}
+
+.brand-logo{
+    display: flex;
+    margin-left: -8px;
+    margin-top: -5px;
+}
+
+.brandp{
+    font-size: 13px;
+}
+
+.brand-icon {
+width: 80px;
+height: 80px;
+padding: 5px;
+margin-top: -10px;
+flex-shrink: 0;
+}
+
+
+.nav {
+list-style: none;
+display: flex;
+flex-direction: column;
+gap: 2px;
+}
+
+.nav a {
+display: flex;
+align-items: center;
+gap: 14px;
+padding: 11px 14px;
+border-radius: 10px;
+color: var(--sb-text);
+text-decoration: none;
+font-size: 14.5px;
+font-weight: 500;
+transition: background .15s ease;
+}
+
+.nav a svg {
+width: 22px;
+height: 22px;
+flex-shrink: 0;
+color: var(--sb-muted);
+}
+
+.nav a:hover { background: rgba(255, 255, 255, .07); }
+.nav a:focus-visible { outline: 2px solid #93b4ff; outline-offset: 2px; }
+
+.nav a.active {
+background: var(--sb-active);
+color: #fff;
+font-weight: 600;
+}
+.nav a.active svg { color: #fff; }
+
+/* .divider {
+height: 1px;
+background:1px solid white;
+margin: 10px 6px;
+} */
+
+
+
+.premium{
+flex-direction: column;
+background:  linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+padding: 16px 14px;
+border-radius: 14px;
+transition: all 0.3s ease-in-out;
+margin-top: 15px;
+}
+
+.premium:hover{
+transform: scale(1.05);
+}
+
+.premium-crown {
+width: 26px;
+height: 26px;
+color: var(--sb-gold);
+margin-bottom: 4px;
+}
+
+.premium h1 {
+font-size: 17px;
+font-weight: 700;
+color: var(--sb-gold);
+}
+.premium p {
+font-size: 12.5px;
+line-height: 1.35;
+margin: 4px 0 14px;
+max-width: 150px;
+color: #fff;
+}
+
+.premium button{
+padding: 10px;
+font-weight: bold;
+margin-left: 60px;
+border: none;
+border-radius: 13px;
+color: var(--sb-bg);
+background: var(--sb-gold);
+}
+
+.premium button:hover{
+box-shadow: 2px 2px 4px black;
+}
+
+body{
+    background: whitesmoke;
+}
+
+main{
+ margin-left:280px;
+ padding:14px 20px 24px;
+ 
+ 
+}
+
+.header{
+display: flex;
+justify-content: space-between;
+text-align: center;
+align-items: center;
+background: white;
+padding: 15px 25px;
+margin-top: -14px;
+margin-left: -40px;
+margin-right: -20px;
+border: 1px solid rgba(0, 0, 0, 0.103);
+}
+
+.search{
+height:45px;
+display: flex;
+width: 800px;
+background-color: rgba(0, 0, 0, 0.151);
+border-radius: 19px;
+text-align: center;
+align-items: center;
+}
+
+.search svg{
+margin-left: 10px;
+color:rgb(0, 0, 0) ;
+}
+
+.search button{
+padding: 13px 30px ;
+border-radius: 19px;
+border: none;
+margin-right: 1px;
+background: var(--sb-active);
+font-weight: bold;
+font-size: 15px;
+}
+
+.search button:hover{
+cursor: pointer;
+}
+
+#search-bar{
+height: 37px;
+margin-left: 8px;
+background-color: rgba(0, 0, 0, 0);
+width: 700px;
+border: none;
+border-radius: 15px;
+outline: none;
+font-size: 17px;
+}
+
+.profile{
+margin-top: 5px;
+display: flex;
+margin-right: 30px;
+justify-content: space-around;
+gap: 10px;
+}
+
+.saved{
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.saved-cont{
+display: flex;
+align-items: center;
+}
+
+.saved-cont svg{
+width: 70px;
+height: 70px;
+color: #1d4ed8;
+}
+
+.saved-cont h1{
+font-size: 28px;
+font-weight: bold;
+}
+
+.saved-btn button{
+padding: 10px 15px;
+font-weight: bold;
+background: white;
+color: #1d4ed8;
+border: 2px solid #1d4ed8;
+border-radius: 13px;
+text-align: center;
+align-items: center;
+justify-content: center;
+}
+
+.saved-btn button:hover{
+background: #1d4ed8;
+color: #fff;
+cursor: pointer;
+}
+
+
+
+/* =========================================================
+   Help & Support page
+   ========================================================= */
+:root {
+  --blue: #0b5cff;
+  --navy: #0a1a5c;
+  --text: #2b3558;
+  --muted: #5b6585;
+  --line: #e3e9f6;
+  --tint: #eaf0ff;
+}
+[hidden] { display: none !important; }
+
+/* number badge on the sidebar links (empty badges stay hidden) */
+.nav .badge {
+  margin-left: auto; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px;
+  background: #2563eb; color: #fff; font-size: 12px; font-weight: bold; display: grid; place-items: center;
+}
+.nav .badge:empty { display: none; }
+
+/* ---------- title row ---------- */
+.hp-title-ic { width: 70px; height: 70px; flex: none; margin-right: 14px; display: grid; place-items: center; }
+.saved-cont .hp-title-ic svg { width: 58px; height: 58px; color: var(--blue); }
+.saved-cont .savedT p { color: #1d3a8a; }
+
+/* ---------- hero with the search ---------- */
+.hp-hero {
+  position: relative;
+  margin-top: 16px;
+  min-height: 185px;
+  padding: 30px 34px;
+  border-radius: 22px;
+  background: linear-gradient(100deg, #0a3dc4 0%, #0048e8 55%, #0058f5 100%);
+  color: #fff;
+}
+.hp-hero h2 { position: relative; z-index: 2; font-size: 34px; line-height: 1.15; }
+.hp-search {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  width: min(100%, 720px);
+  height: 58px;
+  margin-top: 22px;
+  padding: 5px 6px 5px 20px;
+  gap: 12px;
+  background: #fff;
+  border: 3px solid rgba(255, 255, 255, .55);
+  border-radius: 99px;
+  background-clip: padding-box;
+}
+.hp-search svg { width: 24px; height: 24px; flex: none; color: var(--blue); }
+.hp-search input { flex: 1; min-width: 0; height: 100%; border: none; outline: none; background: transparent; font-size: 17px; color: var(--navy); }
+.hp-search input::placeholder { color: #55618a; }
+.hp-search button {
+  height: 100%;
+  padding: 0 34px;
+  border: none;
+  border-radius: 99px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.hp-search button:hover { background: #0848cc; }
+.hp-search:focus-within { box-shadow: 0 0 0 4px rgba(255, 255, 255, .35); }
+
+/* the support agent: stands on the bottom of the banner, head pops out the top */
+.hp-agent {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 270px;
+  width: auto;
+  max-width: 55%;
+  z-index: 1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28%);
+          mask-image: linear-gradient(to right, transparent 0, #000 28%);
+}
+
+/* ---------- section titles ---------- */
+.hp-h { margin: 26px 0 14px; font-size: 24px; color: var(--navy); }
+
+/* ---------- topic cards ---------- */
+.hp-topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 18px; }
+.hp-topic {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 6px 18px -12px rgba(15, 27, 61, .25);
+  color: inherit;
+  text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.hp-topic:hover { transform: translateY(-3px); box-shadow: 0 14px 28px -14px rgba(15, 27, 61, .3); }
+.hp-topic:focus-visible, .hp-contact a:focus-visible { outline: 3px solid rgba(11, 92, 255, .35); outline-offset: 2px; }
+.hp-topic.on { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(11, 92, 255, .18); }
+.hp-ic { width: 72px; height: 72px; flex: none; border-radius: 50%; display: grid; place-items: center; }
+.hp-ic svg { width: 34px; height: 34px; fill: currentColor; }
+.hp-ic.blue   { background: #e3ebff; color: #1d4ed8; }
+.hp-ic.green  { background: #dcf5e7; color: #1fa463; }
+.hp-ic.purple { background: #efe6ff; color: #7c3aed; }
+.hp-ic.pink   { background: #ffd9de; color: #f03e54; }
+.hp-ic.orange { background: #ffeccf; color: #f59e0b; }
+.hp-text { flex: 1; min-width: 0; }
+.hp-text h3 { font-size: 18px; color: var(--navy); }
+.hp-text p { margin-top: 4px; font-size: 15px; line-height: 1.4; color: #1d3a8a; }
+.hp-go { width: 22px; height: 22px; flex: none; color: var(--blue); transition: transform .2s; }
+.hp-topic:hover .hp-go, .hp-contact a:hover .hp-go { transform: translateX(4px); }
+
+/* ---------- contact + FAQ ---------- */
+.hp-cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 22px; margin-top: 26px; align-items: start; }
+.hp-box { padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 8px 22px -16px rgba(15, 27, 61, .3); }
+.hp-box h2 { font-size: 23px; color: var(--navy); }
+.hp-box .sub { margin-top: 4px; font-size: 15px; color: var(--text); }
+
+.hp-contact { display: grid; gap: 10px; margin-top: 14px; }
+.hp-contact a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px 10px 12px;
+  background: #fff;
+  border: 1px solid #edf1fa;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px -8px rgba(15, 27, 61, .25);
+  color: inherit;
+  text-decoration: none;
+  transition: background .15s;
+}
+.hp-contact a:hover { background: #f4f7ff; }
+.hp-contact .hp-ic { width: 58px; height: 58px; }
+.hp-contact .hp-ic svg { width: 26px; height: 26px; }
+.hp-contact b { display: flex; align-items: center; gap: 8px; font-size: 16px; color: var(--navy); }
+.hp-contact small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.35; color: #1d3a8a; }
+.hp-live { width: 9px; height: 9px; border-radius: 50%; background: #1fa463; box-shadow: 0 0 0 3px rgba(31, 164, 99, .2); }
+
+.hp-faq-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.hp-faq-head button { border: none; background: none; color: var(--blue); font-size: 15px; font-weight: bold; cursor: pointer; }
+.hp-faq-head button:hover { text-decoration: underline; }
+.hp-chip { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 6px 8px 6px 14px; border-radius: 99px; background: var(--tint); color: var(--navy); font-size: 14px; }
+.hp-chip button { width: 22px; height: 22px; border: none; border-radius: 50%; background: #fff; color: var(--blue); font-weight: bold; cursor: pointer; line-height: 1; }
+.hp-faqs { display: grid; gap: 10px; margin-top: 14px; }
+.hp-q { background: #fff; border: 1px solid #edf1fa; border-radius: 12px; box-shadow: 0 4px 12px -8px rgba(15, 27, 61, .25); overflow: hidden; }
+.hp-q button {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; padding: 15px 18px; border: none; background: none; text-align: left;
+  font-size: 17px; color: var(--navy); cursor: pointer;
+}
+.hp-q button:hover { background: #f7f9ff; }
+.hp-q button svg { width: 22px; height: 22px; flex: none; color: var(--blue); transition: transform .2s; }
+.hp-q.open button svg { transform: rotate(180deg); }
+.hp-a { padding: 0 18px 16px; font-size: 15px; line-height: 1.55; color: var(--text); }
+.hp-none { padding: 26px 10px; text-align: center; color: var(--muted); }
+.hp-none b { display: block; margin-bottom: 4px; font-size: 18px; color: var(--navy); }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1150px) {
+  .hp-cols { grid-template-columns: 1fr; }
+  .hp-agent { height: 220px; }
+}
+@media (max-width: 700px) {
+  .hp-hero { padding: 24px 18px 150px; }
+  .hp-hero h2 { font-size: 26px; }
+  .hp-agent { height: 170px; max-width: 70%; }
+  .hp-search button { padding: 0 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .hp-topic, .hp-go, .hp-q button svg { transition: none; } }
+    </style>
+</head>
+<body>
+    <aside class="sidebar" aria-label="Main navigation">
+        <div class="brand-logo">
+            <img src="images/vendlio-logo-transparent.png" alt="logo" class="brand-icon">
+            <div>
+              <h1 class="brandH1">Vendlio</h1>
+              <p class="brandp">Discover.Promote.Connect.</p>
+            </div>
+        </div><br><hr><br>
+        
+
+        <ul class="nav">
+           
+            <li><a href="#">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3L12 3z"/></svg>
+             Dashboard</a>
+            </li>
+
+            <li><a href="#">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h9l5 5v15H6V2zm8 1.5V8h4.5L14 3.5zM9 12h8v1.5H9V12zm0 3.5h8V17H9v-1.5z"/></svg>
+             My Orders</a>
+            </li>
+
+            <li><a href="#" >
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v6h4l1 2h4l1-2h4V6H5z"/></svg>
+             Saved Businesses</a>
+            </li>
+
+
+            <li><a href="#">
+                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v14H3V5zm9 8 7.5-6h-15L12 13zm-8 5h16V8.5l-8 6.5-8-6.5V18z"/></svg>
+             Messages</a>
+            </li>
+
+            <li><a href="#">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star preview-icon"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+              My Reviews</a>
+            </li>
+
+            <li><a href="#">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+             Addresses</a>
+            </li>
+
+            <li><a href="#">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5-6.7V3.5a2 2 0 0 0-4 0v.8A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2z"/></svg>
+             Notifications <span class="badge"></span></a>
+            </li>
+
+            <li><a href="#" class="active">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 16h-2v-2h2v2zm1.8-7.7-.9.9c-.6.6-.9 1-.9 2.3h-2v-.5c0-1 .4-1.9 1-2.5l1.2-1.3a1.7 1.7 0 0 0 .5-1.2 2 2 0 0 0-4 0H8a4 4 0 0 1 8 0c0 .9-.4 1.7-1.2 2.3z"/></svg>
+             Help &amp; Support</a>
+            </li>
+
+            <li><a href="#">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4L10.7 6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.8 1.7 1l.3 2.7h4l.3-2.7c.6-.2 1.2-.6 1.7-1l2.5 1 2-3.5L19.4 13zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+             Settings</a>
+            </li>
+
+        </ul><br><hr><br>
+
+        
+
+        <ul class="nav">
+           <li><a href="#">
+             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+              Logout</a>
+            </li>
+        </ul>
+
+        <div class="premium">
+            <svg class="premium-crown" viewBox="0 0 24 24" fill="currentColor"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5L3 7zm2.5 13h13v2h-13v-2z"/></svg>
+            <h1>Go Premium</h1> 
+            <p>Get more visiblity <br> for your business!</p>
+            <button>Upgrade Now <span aria-hidden="true">→</span></button>
+        </div>
+
+    </aside>
+    
+    <main>
+         <header class="header">
+            <div>
+                <form class="search">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search preview-icon"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+                   <input type="search" id="search-bar" placeholder="Search...">
+                   <button>Search</button>
+                </form>
+            </div>
+
+            <div class="profile">
+                <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-user-round preview-icon"><path d="M17.925 20.056a6 6 0 0 0-11.851.001"/><circle cx="12" cy="11" r="4"/><circle cx="12" cy="12" r="10"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bell preview-icon"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>
+                <p>Ibrahim</p>
+            </div>
+        </header>
+
+        <div>
+            <div class="saved">
+               <div class="saved-cont">
+                  <span class="hp-title-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a9 9 0 0 0-9 9v6a3 3 0 0 0 3 3h1a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1H5v-1a7 7 0 0 1 14 0v1h-3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h.5a3.5 3.5 0 0 1-3.5 2h-2v2h2a5.500 5.500 0 0 0 5.400-4.500A3 3 0 0 0 21 17v-6a9 9 0 0 0-9-9z"/></svg></span>
+                  <div class="savedT">
+                    <h1>Help &amp; Support</h1>
+                    <p>We're here to help you. Get answers, solve issues, or contact our support team.</p>
+                  </div>
+               </div>
+            </div>
+        </div>
+
+        <!-- big banner with the help search -->
+        <section class="hp-hero" aria-label="Search help">
+            <h2>How can we help you today?</h2>
+            <form class="hp-search" id="helpSearch" role="search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+                <input type="search" id="helpInput" placeholder="Search for help articles, guides, or issues..." aria-label="Search help articles">
+                <button type="submit">Search</button>
+            </form>
+            <img class="hp-agent" src="images/help-agent.png" alt="">
+        </section>
+
+        <!-- help topics -->
+        <h2 class="hp-h">Browse Help Topics</h2>
+        <div class="hp-topics" id="topics">
+                <a href="#faq" class="hp-topic" data-topic="orders">
+                    <span class="hp-ic blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM1 2v2h2l3.6 7.6-1.4 2.4A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5A1 1 0 0 0 20.4 4H5.2L4.3 2H1z"/></svg></span>
+                    <span class="hp-text"><h3>Orders &amp; Delivery</h3><p>Track orders, delivery, refunds and returns</p></span>
+                    <svg class="hp-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                </a>
+                <a href="#faq" class="hp-topic" data-topic="business">
+                    <span class="hp-ic green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9 5 3h14l2 6v2a3 3 0 0 1-3 1 3 3 0 0 1-3 0 3 3 0 0 1-3 0 3 3 0 0 1-3 0 3 3 0 0 1-3 0 3 3 0 0 1-1-1V9zm2 5a5 5 0 0 0 1 0V21h12v-7a5 5 0 0 0 1 0v9H5v-9z"/></svg></span>
+                    <span class="hp-text"><h3>Businesses on Vendlio</h3><p>Find, follow and interact with businesses</p></span>
+                    <svg class="hp-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                </a>
+                <a href="#faq" class="hp-topic" data-topic="payments">
+                    <span class="hp-ic purple"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a3 3 0 0 1 3-3h13v3H6a1 1 0 0 0 0 2h14a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H6a3 3 0 0 1-3-3V6zm11 8a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0z"/></svg></span>
+                    <span class="hp-text"><h3>Payments &amp; Billing</h3><p>Payment methods, charges and invoices</p></span>
+                    <svg class="hp-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                </a>
+                <a href="#faq" class="hp-topic" data-topic="account">
+                    <span class="hp-ic pink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4 0-9 2-9 6v2h18v-2c0-4-5-6-9-6z"/></svg></span>
+                    <span class="hp-text"><h3>Account &amp; Security</h3><p>Manage your account, password and privacy</p></span>
+                    <svg class="hp-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                </a>
+                <a href="#faq" class="hp-topic" data-topic="promos">
+                    <span class="hp-ic orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h2l1 5h3l-1-5h1l9 4V5l-9 4H4a1 1 0 0 0-1 1zm17-3a4 4 0 0 1 0 8V7z"/></svg></span>
+                    <span class="hp-text"><h3>Promotions &amp; Ads</h3><p>Run ads, boost visibility and manage campaigns</p></span>
+                    <svg class="hp-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                </a>
+                <a href="#faq" class="hp-topic" data-topic="tech">
+                    <span class="hp-ic blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4L10.7 6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.8 1.7 1l.3 2.7h4l.3-2.7c.6-.2 1.2-.6 1.7-1l2.5 1 2-3.5L19.4 13zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></span>
+                    <span class="hp-text"><h3>App &amp; Technical Issues</h3><p>Report bugs, app errors and other technical problems</p></span>
+                    <svg class="hp-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                </a>
+        </div>
+
+        <div class="hp-cols">
+            <!-- contact support -->
+            <section class="hp-box" aria-labelledby="contactT">
+                <h2 id="contactT">Contact Support</h2>
+                <p class="sub">Still need help? Reach out to our support team.</p>
+                <div class="hp-contact">
+                    <a href="messages.html">
+                        <span class="hp-ic blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm4 7.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3zm4 0a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3zm4 0a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3z"/></svg></span>
+                        <span class="hp-text"><b>Live Chat <i class="hp-live" aria-label="Online"></i></b><small>Chat with a support agent (24/7)</small></span>
+                        <svg class="hp-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                    </a>
+                    <a href="mailto:support@vendlio.com">
+                        <span class="hp-ic blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3V5zm9 8 7.5-6h-15L12 13zm-8 5h16V8.5l-8 6.5-8-6.5V18z"/></svg></span>
+                        <span class="hp-text"><b>Email Support</b><small>support@vendlio.com<br>(Response within 24 hours)</small></span>
+                        <svg class="hp-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                    </a>
+                    <a href="tel:+2348001234567">
+                        <span class="hp-ic blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span>
+                        <span class="hp-text"><b>Call Us</b><small>+234 800 123 4567<br>(Mon – Fri, 8:00 AM – 6:00 PM)</small></span>
+                        <svg class="hp-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                    </a>
+                </div>
+            </section>
+
+            <!-- FAQs (filled in by help.js) -->
+            <section class="hp-box" id="faq" aria-labelledby="faqT">
+                <div class="hp-faq-head">
+                    <h2 id="faqT">Frequently Asked Questions (FAQs)</h2>
+                    <button type="button" id="faqMore">View All FAQs →</button>
+                </div>
+                <div id="faqChip" hidden></div>
+                <div class="hp-faqs" id="faqList"></div>
+            </section>
+        </div>
+    </main>
+
+    <script src="sidebar.js"></script>
+    <script src="help.js"></script>
+</body>
+</html>

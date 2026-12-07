@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My-Orders</title>
+    <style>
+        :root {
+            --sb-bg: #0b1f5c;
+            --sb-bg-2: #0a1a4d;
+            --sb-active: #2563eb;
+            --sb-text: #e6ecff;
+            --sb-muted: #9fb0e0;
+            --sb-badge: #2563eb;
+            --sb-gold: #fbbf24;
+            --sb-divider: rgba(255, 255, 255, .12);
+        }
+
+
+        *{
+            font-family: Arial, Helvetica, sans-serif;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        .sidebar{
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 265px;
+        display: flex;
+        flex-direction: column;
+        padding: 20px 14px 16px;
+        background:linear-gradient(180deg, var(--sb-bg) 0%, var(--sb-bg-2) 100%); 
+        color: var(--sb-text);
+        overflow-y: auto;
+        }
+
+        .brand-logo{
+            display: flex;
+            margin-left: -8px;
+            margin-top: -5px;
+        }
+
+        .brandH1{
+            font-size: px;
+        }
+
+        .brandp{
+            font-size: 13px;
+        }
+
+        .brand-icon {
+        width: 80px;
+        height: 80px;
+        padding: 5px;
+        margin-top: -10px;
+        flex-shrink: 0;
+        }
+
+
+        .nav {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        }
+
+        .nav a {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 11px 14px;
+        border-radius: 10px;
+        color: var(--sb-text);
+        text-decoration: none;
+        font-size: 14.5px;
+        font-weight: 500;
+        transition: background .15s ease;
+        }
+
+        .nav a svg {
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+        color: var(--sb-muted);
+        }
+
+        .nav a:hover { background: rgba(255, 255, 255, .07); }
+        .nav a:focus-visible { outline: 2px solid #93b4ff; outline-offset: 2px; }
+
+        .nav a.active {
+        background: var(--sb-active);
+        color: #fff;
+        font-weight: 600;
+        }
+        .nav a.active svg { color: #fff; }
+
+        /* .divider {
+        height: 1px;
+        background:1px solid white;
+        margin: 10px 6px;
+        } */
+
+
+
+        .premium{
+        flex-direction: column;
+        background:  linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+        padding: 16px 14px;
+        border-radius: 14px;
+        transition: all 0.3s ease-in-out;
+        margin-top: 15px;
+        }
+
+        .premium:hover{
+        transform: scale(1.05);
+        }
+
+        .premium-crown {
+        width: 26px;
+        height: 26px;
+        color: var(--sb-gold);
+        margin-bottom: 4px;
+        }
+
+        .premium h1 {
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--sb-gold);
+        }
+        .premium p {
+        font-size: 12.5px;
+        line-height: 1.35;
+        margin: 4px 0 14px;
+        max-width: 150px;
+        color: #fff;
+        }
+
+        .premium button{
+        padding: 10px;
+        font-weight: bold;
+        margin-left: 60px;
+        border: none;
+        border-radius: 13px;
+        color: var(--sb-bg);
+        background: var(--sb-gold);
+        }
+
+        .premium button:hover{
+        box-shadow: 2px 2px 4px black;
+        }
+
+        body{
+          background:#1d4fd817;
+        }
+
+        main{
+        margin-left:280px;
+        padding:14px 20px 24px
+        }
+
+        .header{
+        display: flex;
+        justify-content: space-between;
+        text-align: center;
+        align-items: center;
+        background: white;
+        padding: 15px 25px;
+        margin-top: -14px;
+        margin-left: -40px;
+        margin-right: -20px;
+        border: 1px solid rgba(0, 0, 0, 0.103);
+        }
+
+        .search{
+        height:45px;
+        display: flex;
+        width: 800px;
+        background-color: rgba(0, 0, 0, 0.151);
+        border-radius: 19px;
+        text-align: center;
+        align-items: center;
+        }
+
+        .search svg{
+        margin-left: 10px;
+        color:rgb(0, 0, 0) ;
+        }
+
+        .search button{
+        padding: 13px 30px ;
+        border-radius: 19px;
+        border: none;
+        margin-right: 1px;
+        background: var(--sb-active);
+        font-weight: bold;
+        font-size: 15px;
+        }
+
+        .search button:hover{
+        cursor: pointer;
+        }
+
+        #search-bar{
+        height: 37px;
+        margin-left: 8px;
+        background-color: rgba(0, 0, 0, 0);
+        width: 700px;
+        border: none;
+        border-radius: 15px;
+        outline: none;
+        font-size: 17px;
+        }
+
+        .profile{
+        margin-top: 5px;
+        display: flex;
+        margin-right: 30px;
+        justify-content: space-around;
+        gap: 10px;
+        }
+
+        .savedH{
+        margin-left: -30px;
+        margin-right: -20px;
+        padding: 0 5px;
+        }
+
+        .saved{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 10px;
+        
+        
+        }
+
+        .saved-cont{
+        display: flex;
+        align-items: center;
+        }
+
+        .saved-cont svg{
+        width: 70px;
+        height: 70px;
+        color: #1d4ed8;
+        }
+
+        .saved-cont h1{
+        font-size: 28px;
+        font-weight: bold;
+        }
+
+        .saved-btn{
+            display: flex;
+            gap: 15px;
+        }
+
+        .saved-btn button{
+        padding: 10px 15px;
+        font-weight: bold;
+        background: white;
+        color: #1d4ed8;
+        border: 2px solid #1d4ed8;
+        border-radius: 13px;
+        
+        }
+
+        .saved-btn button:hover{
+        background: #1d4ed8;
+        color: #fff;
+        cursor: pointer;
+        }
+
+        [hidden] { display: none !important; }
+
+        /* selected filter tab (your existing .saved-btn button styles stay as they are) */
+        .saved-btn button[aria-pressed="true"] {
+        background: #1d4ed8;
+        color: #fff;
+        }
+
+        /* ---------- "No orders yet" message ---------- */
+        .empty-state {
+        text-align: center;
+        padding: 70px 20px;
+        margin-top: 6px;
+        color: #5a6788;
+        border-radius: 16px;
+        }
+        .empty-ic {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 14px;
+        border-radius: 50%;
+        background: #e6edff;
+        color: #1d4ed8;
+        display: grid;
+        place-items: center;
+        }
+        .empty-ic .o-ic { width: 30px; height: 30px; }
+        .empty-state h2 { margin-bottom: 6px; color: #0f1b3d; font-size: 20px; }
+        .empty-state p  { margin-bottom: 18px; }
+        .empty-btn {
+        display: inline-block;
+        padding: 10px 22px;
+        border-radius: 99px;
+        background: #1d4ed8;
+        color: #fff;
+        font-weight: bold;
+        text-decoration: none;
+        }
+
+        /* ---------- order cards ---------- */
+        .o-ic      { width: 20px; height: 20px; flex: none; }
+        .o-ic-lg   { width: 26px; height: 26px; }
+
+        .orders {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 6px;
+        }
+
+        .order {
+        display: grid;
+        grid-template-columns: minmax(240px, 1.05fr) minmax(0, 1.6fr) minmax(210px, .9fr);
+        background: #fff;
+        border: 1px solid #e1e8f5;
+        border-radius: 16px;
+        box-shadow: 0 10px 24px -16px rgba(15, 27, 61, .3);
+        animation: o-pop .4s cubic-bezier(.22, 1, .36, 1) both;
+        }
+        @keyframes o-pop {
+        from { opacity: 0; transform: translateY(8px); }
+        to   { opacity: 1; transform: none; }
+        }
+
+        .o-col { padding: 16px 18px; min-width: 0; }
+        .o-col + .o-col { border-left: 1px solid #e1e8f5; }
+
+        .o-id     { font-size: 17px; font-weight: bold; color: #0f1b3d; }
+        .o-placed { margin-top: 3px; font-size: 13px; color: #5a6788; }
+
+        .o-product { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+        .o-thumb {
+        width: 88px;
+        height: 88px;
+        flex: none;
+        border-radius: 10px;
+        background: #eaf0ff;
+        color: #1d4ed8;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        }
+        .o-thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .o-thumb .o-ic { width: 36px; height: 36px; }
+
+        .o-name  { font-size: 16px; font-weight: bold; color: #0f1b3d; }
+        .o-qty   { margin-top: 3px; font-size: 13px; color: #5a6788; }
+        .o-price { margin-top: 8px; font-size: 19px; font-weight: bold; color: #1d4ed8; }
+
+        /* ---------- status steps ---------- */
+        .o-title { margin-bottom: 14px; font-size: 15px; font-weight: bold; color: #0f1b3d; }
+
+        .o-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .o-step {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+        text-align: center;
+        font-size: 12px;
+        color: #5a6788;
+        }
+        .o-step::before {                 /* the line joining this step to the one before it */
+        content: "";
+        position: absolute;
+        top: 13px;
+        right: 50%;
+        width: 100%;
+        height: 3px;
+        background: #cdd5e6;
+        }
+        .o-step:first-child::before { display: none; }
+        .o-step[data-line="on"]::before  { background: #2563eb; }
+        .o-step[data-line="bad"]::before { background: #e5484d; }
+
+        .o-dot {
+        position: relative;
+        z-index: 1;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #fff;
+        border: 3px solid #cdd5e6;
+        color: #fff;
+        }
+        .o-dot .o-ic { width: 14px; height: 14px; stroke-width: 3; }
+
+        .o-step.done .o-dot    { background: #2563eb; border-color: #2563eb; }
+        .o-step.current .o-dot { color: #2563eb; border-color: #2563eb; box-shadow: 0 0 0 4px #dbe6ff; }
+        .o-step.current .o-dot .o-ic { stroke-width: 2.2; }
+        .o-step.good .o-dot    { background: #1fa463; border-color: #1fa463; }
+        .o-step.bad .o-dot     { background: #e5484d; border-color: #e5484d; }
+        .o-step.pending .o-dot { color: #aab3c9; }
+
+        .o-step.done, .o-step.current, .o-step.good, .o-step.bad { color: #0f1b3d; }
+        .o-step.current { font-weight: bold; }
+
+        /* ---------- message under the steps ---------- */
+        .o-note {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 18px;
+        padding: 11px 14px;
+        border-radius: 10px;
+        font-size: 13px;
+        }
+        .o-note b     { display: block; font-size: 13.5px; }
+        .o-note small { display: block; font-size: 12.5px; opacity: .85; }
+        .o-note .o-ic { width: 22px; height: 22px; }
+        .o-note.info { background: #dfe9ff; color: #17306f; }
+        .o-note.info .o-ic { color: #2563eb; }
+        .o-note.good { background: #d9f5e5; color: #0d6b3f; }
+        .o-note.good .o-ic { color: #1fa463; }
+        .o-note.bad  { background: #fde0e2; color: #a3191f; }
+        .o-note.bad .o-ic  { color: #e5484d; }
+
+        /* ---------- buttons column ---------- */
+        .o-actions {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 10px;
+        }
+        .o-track { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #5a6788; }
+        .o-track .o-ic { color: #1d4ed8; }
+        .o-track b { display: block; font-size: 14px; color: #0f1b3d; }
+
+        .o-rate { text-align: center; font-size: 14px; font-weight: bold; color: #0f1b3d; }
+        .o-stars { display: flex; justify-content: center; gap: 4px; margin-top: 6px; }
+        .o-star { border: none; background: transparent; color: #cdd5e6; cursor: pointer; display: grid; }
+        .o-star .o-ic { width: 26px; height: 26px; }
+        .o-star.on { color: #f4a31a; }
+
+        .o-btn {
+        height: 42px;
+        padding: 0 14px;
+        border: 1.5px solid #1d4ed8;
+        border-radius: 10px;
+        background: #fff;
+        color: #1d4ed8;
+        font-size: 14px;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+        }
+        .o-btn:hover { background: #eaf0ff; }
+        .o-btn.solid { background: #1d4ed8; color: #fff; }
+        .o-btn.solid:hover { background: #1a43bd; }
+        .o-btn.soft  { background: #eaf0ff; border-color: #cfdcff; }
+        .o-btn .o-ic { width: 17px; height: 17px; }
+
+
+    </style>
+    <link rel="icon" type="image/x-icon" href="images/vendlio-logo-transparent.png">
+</head>
+<body>
+     <aside class="sidebar" aria-label="Main-navigation">
+       <div class="brand-logo">
+            <img src="images/vendlio-logo-transparent.png" alt="logo" class="brand-icon">
+            <div>
+              <h1 class="brandH1">Vendlio</h1>
+              <p class="brandp">Discover.Promote.Connect.</p>
+            </div>
+        </div><br><hr><br>
+        
+
+        <ul class="nav">
+           
+            <li><a href="#" >
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3L12 3z"/></svg>
+             Dashboard</a>
+            </li>
+
+            <li><a href="#">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h9l5 5v15H6V2zm8 1.5V8h4.5L14 3.5zM9 12h8v1.5H9V12zm0 3.5h8V17H9v-1.5z"/></svg>
+             My Orders</a>
+            </li>
+
+            <li><a href="#">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v6h4l1 2h4l1-2h4V6H5z"/></svg>
+             Saved Businesses</a>
+            </li>
+
+            <li><a href="#">
+                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v14H3V5zm9 8 7.5-6h-15L12 13zm-8 5h16V8.5l-8 6.5-8-6.5V18z"/></svg>
+             Messages</a>
+            </li>
+
+            <li><a href="#">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star preview-icon"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+              My Reviews</a>
+            </li>
+
+            <li><a href="#">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+             Addresses</a>
+            </li>
+
+            <li><a href="#">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5-6.7V3.5a2 2 0 0 0-4 0v.8A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2z"/></svg>
+             Notifications <span class="badge"></span></a>
+            </li>
+
+            <li><a href="#">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 16h-2v-2h2v2zm1.8-7.7-.9.9c-.6.6-.9 1-.9 2.3h-2v-.5c0-1 .4-1.9 1-2.5l1.2-1.3a1.7 1.7 0 0 0 .5-1.2 2 2 0 0 0-4 0H8a4 4 0 0 1 8 0c0 .9-.4 1.7-1.2 2.3z"/></svg>
+             Help &amp; Support</a>
+            </li>
+
+            <li><a href="#">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4L10.7 6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.8 1.7 1l.3 2.7h4l.3-2.7c.6-.2 1.2-.6 1.7-1l2.5 1 2-3.5L19.4 13zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+             Settings</a>
+            </li>
+
+        </ul><br><hr><br>
+
+        
+
+        <ul class="nav">
+           <li><a href="#">
+             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+              Logout</a>
+            </li>
+        </ul>
+
+        <div class="premium">
+            <svg class="premium-crown" viewBox="0 0 24 24" fill="currentColor"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5L3 7zm2.5 13h13v2h-13v-2z"/></svg>
+            <h1>Go Premium</h1> 
+            <p>Get more visiblity <br> for your business!</p>
+            <button>Upgrade Now <span aria-hidden="true">→</span></button>
+        </div> 
+    </aside>
+
+    <main>
+        <header class="header">
+            <div>
+                <form class="search">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search preview-icon"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+                   <input type="search" id="search-bar" placeholder="Search...">
+                   <button>Search</button>
+                </form>
+            </div>
+
+            <div class="profile">
+                <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-user-round preview-icon"><path d="M17.925 20.056a6 6 0 0 0-11.851.001"/><circle cx="12" cy="11" r="4"/><circle cx="12" cy="12" r="10"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bell preview-icon"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>
+                <p>Ibrahim</p>
+            </div>
+        </header> 
+
+        <div class="savedH">
+            <div class="saved">
+               <div class="saved-cont">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-bag preview-icon"><path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/></svg>
+                  <div class="savedT">
+                    <h1>My Orders</h1>
+                    <p>Track and manage your orders</p>
+                  </div>
+               </div> 
+
+               <div class="saved-btn">
+                <button>All Orders</button>
+                <button>Processing</button>
+                <button>Delivered</button>
+                <button>Cancelled</button>
+               </div>
+            </div>
+
+            <div class="empty-state" id="empty" hidden>
+              <div class="empty-ic"><svg class="ic" aria-hidden="true"><use href="#i-clip"/></svg></div>
+              <h2 id="emptyTitle">No orders yet</h2>
+              <p id="emptyText">When you place an order, you can track it here.</p>
+              <a class="empty-btn" id="emptyBtn" href="shop.html">Start Shopping</a>
+            </div>
+        </div>
+
+        
+    </main>
+
+    <script src="order.js"></script>
+    <script src="sidebar.js"></script>
+</body>
+</html>
